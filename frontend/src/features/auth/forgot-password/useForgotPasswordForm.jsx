@@ -1,4 +1,4 @@
-import { useForgotPasswordMutation } from "../shared/services/api";
+import { useForgotPasswordMutation } from "../shared/services/authApi";
 import { useForm } from "react-hook-form";
 import { useSnackbar } from "@/features/snackbar";
 

@@ -1,4 +1,4 @@
-import authApi, { useLogoutMutation } from '../shared/services/api'
+import authApi, { useLogoutMutation } from '../shared/services/authApi'
 import { useSnackbar } from '@/features/snackbar'
 import { useNavigate } from 'react-router-dom'
 import { useCurrentUser } from '../shared/hooks/useCurrentUser'

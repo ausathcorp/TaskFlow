@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from 'react-router-dom';
-import { useGetMeQuery } from '../services/api'
+import { useGetMeQuery } from '../services/authApi'
 import LoadingPage from '@/shared/components/LoadingPage'
 
 export default function ProtectedRoutes(){

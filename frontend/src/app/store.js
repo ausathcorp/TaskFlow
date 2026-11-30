@@ -1,6 +1,6 @@
 import { configureStore } from '@reduxjs/toolkit'
 import authReducer from '@/features/auth/shared/services/authSlice'
-import api from '@/features/auth/shared/services/api'
+import api from './api'
 export default configureStore({
     reducer: {
         auth: authReducer,

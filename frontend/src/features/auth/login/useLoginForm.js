@@ -1,8 +1,5 @@
-import authApi, { useLoginMutation } from "../shared/services/api";
-import { setAuthenticatedUser } from "../shared/services/authSlice";
-
+import authApi, { useLoginMutation } from "../shared/services/authApi";
 import { useForm } from "react-hook-form";
-
 import { useSnackbar } from "@/features/snackbar";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";

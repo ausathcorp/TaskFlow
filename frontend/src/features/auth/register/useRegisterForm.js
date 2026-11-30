@@ -1,4 +1,4 @@
-import authApi, { useRegisterMutation } from "../shared/services/api";
+import authApi, { useRegisterMutation } from "../shared/services/authApi";
 import { setAuthenticatedUser } from "../shared/services/authSlice";
 
 import { useForm } from "react-hook-form";
