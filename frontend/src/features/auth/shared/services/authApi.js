@@ -1,15 +1,9 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
+import api from '@/app/api'
 import { createSelector } from '@reduxjs/toolkit'
 
 const { VITE_API_URL = "http://localhost:5000/api" } = import.meta.env;
 
-const authApi = createApi({
-  reducerPath: "api",
-  tagTypes: ['Auth'],
-  baseQuery: fetchBaseQuery({
-    baseUrl: VITE_API_URL,
-    credentials: "include",
-  }),
+const authApi = api.injectEndpoints({
   endpoints: (builder) => ({
     register: builder.mutation({
       query: (body) => ({

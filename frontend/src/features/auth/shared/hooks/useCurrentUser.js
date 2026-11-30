@@ -1,5 +1,5 @@
 import { useSelector } from 'react-redux'
-import { selectCurrentUser } from '../services/api'
+import { selectCurrentUser } from '../services/authApi'
 
 export function useCurrentUser(){
   const user = useSelector(selectCurrentUser);

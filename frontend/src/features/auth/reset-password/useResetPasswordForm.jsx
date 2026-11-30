@@ -1,5 +1,5 @@
 import React from 'react';
-import { useResetPasswordMutation } from "../shared/services/api";
+import { useResetPasswordMutation } from "../shared/services/authApi";
 import { useForm } from "react-hook-form";
 import { useSnackbar } from "@/features/snackbar";
 import { useNavigate, useParams } from 'react-router-dom';
