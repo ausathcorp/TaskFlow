@@ -1,7 +1,7 @@
 import { TokenType } from '../shared/utils/constants.js'
 import AuthError from '../shared/utils/auth-error.js'
 import { createToken } from '../shared/services/token.js'
-import { dbTransaction } from '../shared/services/database.js'
+import { dbTransaction } from '#/database.js'
 import { getSessionExpiryDates } from '../shared/services/session.js'
 import { generateRefreshHash } from '../shared/services/hash.js'
 import { Session } from '../shared/models/session.js'

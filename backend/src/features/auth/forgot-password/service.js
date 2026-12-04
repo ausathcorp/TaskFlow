@@ -1,4 +1,4 @@
-import { dbTransaction } from "../shared/services/database.js";
+import { dbTransaction } from "#/database.js";
 import { createVerification } from "../shared/services/verification.js";
 import { generateRefreshHash } from "../shared/services/hash.js";
 import { createToken } from "../shared/services/token.js";
