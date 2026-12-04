@@ -1,5 +1,5 @@
 import { body } from 'express-validator'
-import validateRequest from '../shared/utils/validate-request.js'
+import validateRequest from '#/shared/validators/validate-request.js'
 
 export const logoutValidator = validateRequest([
   body('userId')
