@@ -1,7 +1,7 @@
 import AuthError from '../shared/utils/auth-error.js'
 import { findAndDeleteVerification } from '../shared/repos/verification.js'
 import { findAndUpdateUserDocument } from '../shared/repos/user.js'
-import { dbTransaction } from '../shared/services/database.js'
+import { dbTransaction } from '#/database.js'
 import { hashPassword } from '../shared/services/password.js'
 
 export async function updatePasswordUsingVerification(verification, newPassword) {
