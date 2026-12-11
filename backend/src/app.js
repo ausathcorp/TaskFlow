@@ -34,8 +34,14 @@ app.use((err, req, res, next) => {
         return res.status(500).json({
             success: false,
             message: 'Server connection error! Try again later'
-        })
-        
+        });
+  
+    if(['TaskError', 'AuthError'].includes(err.name))
+      return res.status(err.statusCode).json({
+        success: false,
+        message: err.message
+      });
+  
     return res.status(500).json({
         success: false,
         message: 'Unexpected server error! Try again later'

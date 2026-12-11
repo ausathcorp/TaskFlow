@@ -22,3 +22,9 @@ export const Time = ({
     HALF_YEAR: 6 * 30 * 24 * 60 * 60 * 1000,
     YEAR: 12 * 30 * 24 * 60 * 60 * 1000
 });
+
+export const Role = ({
+  ADMIN: 'Admin',
+  MANAGER: 'Manager',
+  EMPLOYEE: 'Employee'
+});
