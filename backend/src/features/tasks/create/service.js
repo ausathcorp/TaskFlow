@@ -1,0 +1,37 @@
+import { User } from '#/features/auth/index.js'
+import TaskError from '../taskError.js'
+import { Task } from '../taskModel.js'
+
+export async function verifyEmployee(employeeId){
+  const employee = await 
+    User.findById(employeeId).
+    select('_id status').
+    lean();
+  console.log({ verifiedEmployee: employee })
+  if(!employee)
+    throw new TaskError(404, 'Invalid Employee ID')
+  if(employee.status !== 'Active')
+    throw new TaskError(401, `Employee account is ${employee.status}`);
+  return employee;
+}
+
+export async function createTask(user, taskData){
+  console.log({ taskData })
+  const task = await Task.create({
+    ...taskData,
+    createdBy: user._id
+  });
+  console.log({ createdTask: task._doc})
+  return task._doc;
+}
+
+export async function verifyUserRole(userId, roles){
+  const user = await
+    User.findById(userId).
+    select('_id role').
+    lean();
+  console.log({ verifiedUserRole: user })
+  if(!roles.includes(user.role))
+    throw new TaskError(403, 'Access Forbidden');
+  return user;
+}
