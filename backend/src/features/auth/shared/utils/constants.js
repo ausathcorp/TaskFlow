@@ -14,4 +14,29 @@ export const TokenType = ({
   RESET_PASSWORD: 'resetPassword',
   ACCESS_TOKEN: 'accessToken',
   REFRESH_TOKEN: 'refreshToken',
-})
+});
+
+export const UserStatus = ({
+  ACTIVE: 'Activw',
+  IN_ACTIVE: 'InActive',
+  SUSPENDED: 'Suspended',
+  DELETED: 'Deleted',
+});
+
+export const Role = ({
+  ADMIN: 'Admin',
+  MANAGER: 'Manager',
+  EMPLOYEE: 'Employee'
+});
+
+export const Gender = ({
+  MALE: 'Male',
+  FEMALE: 'Female'
+});
+
+export const TaskPermission = ({
+  CREATE: 'task/create',
+  READ: 'task/read',
+  UPDATE: 'task/update',
+  DELETE: 'task/delete'
+});

@@ -1,5 +1,9 @@
 import { Schema } from "mongoose";
 import { capitalize } from "../utils/formats.js";
+import { UserStatus, Gender, Role, TaskPermission as Task } from "../utils/constants.js";
+
+const { ACTIVE, IN_ACTIVE, SUSPENDED, DELETED } = UserStatus;
+const { ADMIN, MANAGER, EMPLOYEE } = Role;
 
 const profileSchema = new Schema(
   {
@@ -14,7 +18,8 @@ const profileSchema = new Schema(
     contact: String,
     gender: {
       type: String,
-      enums: ["male", "female"],
+      set: (v) => capitalize(v),
+      enums: [Gender.MALE, Gender.FEMALE],
     },
     dateOfBirth: Date,
     address: String,
@@ -46,13 +51,17 @@ export const userSchema = new Schema(
       type: String,
       required: true,
       index: true,
-      enums: ["Admin", "Manager", "Employee"],
-      default: () => "Employee",
+      enums: [ADMIN, MANAGER, EMPLOYEE],
+      default: () => EMPLOYEE,
     },
     status: {
       type: String,
-      enums: ['Active', 'InActive', 'Deleted', 'Suspended'],
-      default: () => "Active",
+      enums: [
+        ACTIVE, 
+        IN_ACTIVE, 
+        DELETED, 
+        SUSPENDED],
+      default: () => IN_ACTIVE,
     },
     emailVerified: {
       type: Boolean,
@@ -69,5 +78,21 @@ export const userSchema = new Schema(
     },
     profile: profileSchema,
   },
-  { timestamps: true },
+  { 
+    timestamps: true,
+  discriminatorKey: 'role'},
 );
+
+export const employeeSchema = new Schema({ });
+export const managerSchema = new Schema({
+  permissions: {
+    type: [String],
+    default: () => [ 
+      Task.CREATE, 
+      Task.READ, 
+      Task.UPDATE,
+      Task.DELETE
+    ]
+  }
+});
+export const adminSchema = new Schema({ });
