@@ -1,5 +1,6 @@
 import { Schema } from 'mongoose'
-import { Status, Priority, Time } from './constants.js'
+import { Status, Priority } from './constants.js'
+import { Time } from '#/shared/constants.js'
 import { capitalize } from './helpers.js'
 
 const { LOW, MEDIUM, HIGH } = Priority;

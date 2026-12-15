@@ -1,12 +1,9 @@
-import { User } from '#/features/auth/index.js'
+import { getUserById } from '#/features/auth/index.js'
 import TaskError from '../taskError.js'
 import { Task } from '../taskModel.js'
 
 export async function verifyEmployee(employeeId){
-  const employee = await 
-    User.findById(employeeId).
-    select('_id status').
-    lean();
+  const employee = await getUserById(employeeId, { status: 1 }, { lean: true });
   console.log({ verifiedEmployee: employee })
   if(!employee)
     throw new TaskError(404, 'Invalid Employee ID')
@@ -26,12 +23,18 @@ export async function createTask(user, taskData){
 }
 
 export async function verifyUserRole(userId, roles){
-  const user = await
-    User.findById(userId).
-    select('_id role').
-    lean();
+  const user = await getUserById(userId, { role: 1 }, { lean: true });
   console.log({ verifiedUserRole: user })
   if(!roles.includes(user.role))
     throw new TaskError(403, 'Access Forbidden');
   return user;
+}
+
+export async function verifyRequiredPermissions(userId, requiredPermissions){
+  const user = await getUserById(userId, { permissions: 1 }, { lean: true });
+  for(let permission of requiredPermissions){
+    if(user.permissions.includes(permission))
+      return true;
+  }
+  throw new TaskError(403, 'Require task permissions');
 }

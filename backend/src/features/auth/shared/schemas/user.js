@@ -96,4 +96,10 @@ export const managerSchema = new Schema({
     ]
   }
 });
-export const adminSchema = new Schema({ });
+
+export const adminSchema = new Schema({
+  permissions: {
+    type: [String],
+    default: () => [ Task.ALL ]
+  }
+});
