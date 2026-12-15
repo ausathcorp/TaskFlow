@@ -1,5 +1,5 @@
 import { Schema } from 'mongoose'
-import { Time } from '../utils/constants.js'
+import { Time } from '#/shared/constants.js'
 
 export const verificationSchema = new Schema({
   userId: Schema.Types.ObjectId,

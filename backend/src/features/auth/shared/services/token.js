@@ -1,5 +1,6 @@
 import jwt from "jsonwebtoken";
-import { Time, TokenType } from "../utils/constants.js";
+import { TokenType } from "../utils/constants.js";
+import { Time } from '#/shared/constants.js'
 import { authConfig } from "../configs/index.js";
 import AuthError from '../utils/auth-error.js'
 
