@@ -1,6 +1,7 @@
 import { Schema } from "mongoose";
 import { capitalize } from "../utils/formats.js";
-import { UserStatus, Gender, Role, TaskPermission as Task } from "../utils/constants.js";
+import { Gender } from "../utils/constants.js";
+import { UserStatus, Role, TaskPermission as Task } from "#/shared/constants.js";
 
 const { ACTIVE, IN_ACTIVE, SUSPENDED, DELETED } = UserStatus;
 const { ADMIN, MANAGER, EMPLOYEE } = Role;

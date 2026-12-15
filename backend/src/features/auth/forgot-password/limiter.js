@@ -1,5 +1,5 @@
 import { rateLimit } from 'express-rate-limit'
-import { Time } from '../shared/utils/constants.js'
+import { Time } from '#/shared/constants.js'
 import { authConfig } from '../shared/configs/index.js'
 
 let { limit, window_ms } = authConfig.forgot_password.limiter;

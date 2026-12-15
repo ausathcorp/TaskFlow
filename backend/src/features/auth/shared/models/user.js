@@ -1,6 +1,6 @@
 import { userSchema, employeeSchema, managerSchema, adminSchema } from '../schemas/user.js'
 import { dbConnection } from '#/database.js'
-import { Role } from '../utils/constants.js'
+import { Role } from '#/shared/constants.js'
 
 export const User = dbConnection.model('User', userSchema);
 export const Employee = User.discriminator(Role.EMPLOYEE, employeeSchema);
