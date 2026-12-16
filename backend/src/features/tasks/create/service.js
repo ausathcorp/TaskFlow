@@ -1,13 +1,14 @@
 import { getUserById } from '#/features/auth/index.js'
 import TaskError from '../taskError.js'
 import { Task } from '../taskModel.js'
+import { UserStatus } from '#/shared/constants.js'
 
 export async function verifyEmployee(employeeId){
   const employee = await getUserById(employeeId, { status: 1 }, { lean: true });
   console.log({ verifiedEmployee: employee })
   if(!employee)
     throw new TaskError(404, 'Invalid Employee ID')
-  if(employee.status !== 'Active')
+  if(employee.status !== UserStatus.ACTIVE)
     throw new TaskError(401, `Employee account is ${employee.status}`);
   return employee;
 }
