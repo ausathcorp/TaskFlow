@@ -84,7 +84,16 @@ export const userSchema = new Schema(
   discriminatorKey: 'role'},
 );
 
-export const employeeSchema = new Schema({ });
+export const employeeSchema = new Schema({
+  permissions: {
+    type: String,
+    default: () => [ 
+      Task.READ,
+      Task.UPDATE
+    ]
+  }
+});
+
 export const managerSchema = new Schema({
   permissions: {
     type: [String],
@@ -96,4 +105,10 @@ export const managerSchema = new Schema({
     ]
   }
 });
-export const adminSchema = new Schema({ });
+
+export const adminSchema = new Schema({
+  permissions: {
+    type: [String],
+    default: () => [ Task.ALL ]
+  }
+});
