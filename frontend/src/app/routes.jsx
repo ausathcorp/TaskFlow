@@ -12,6 +12,8 @@ const LoginPage = lazy(() => import("@/features/auth/login/Page"));
 const ForgotPasswordPage = lazy(() => import("@/features/auth/forgot-password/Page"));
 const ResetPasswordPage = lazy(() => import("@/features/auth/reset-password/Page"));
 
+const TaskSamplePage = lazy(() => import("@/features/tasks/pages/TaskSample"));
+
 export default createBrowserRouter([
   {
     element: <FormLayout />,
@@ -28,7 +30,7 @@ export default createBrowserRouter([
       { 
         element: <AppLayout />,
         children: [
-          { path: '/dashboard?', element: <div>User Dashboard</div> }
+          { path: '/dashboard?', element: <TaskSamplePage /> },
         ]
       }
     ]
