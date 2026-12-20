@@ -6,7 +6,8 @@ import { StoreProvider } from "./providers";
 import { AppThemeProvider } from "@/features/theme";
 import { SnackbarProvider } from "@/features/snackbar";
 import LoadingPage from '@/shared/components/LoadingPage';
-
+import { LocalizationProvider } from '@mui/x-date-pickers'
+import { AdapterDayjs } from '@mui/x-date-pickers/AdapterDayjs'
 (async () => {
   if (!import.meta.env.DEV) return;
   let eruda = await import("eruda");
@@ -17,11 +18,13 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <StoreProvider>
       <AppThemeProvider>
-        <SnackbarProvider>
-          <Suspense fallback={<LoadingPage />}>
-            <RouterProvider router={router} />
-          </Suspense>
-        </SnackbarProvider>
+        <LocalizationProvider dateAdapter={AdapterDayjs}>
+          <SnackbarProvider>
+            <Suspense fallback={<LoadingPage />}>
+              <RouterProvider router={router} />
+            </Suspense>
+          </SnackbarProvider>
+        </LocalizationProvider>
       </AppThemeProvider>
     </StoreProvider>
   </StrictMode>
