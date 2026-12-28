@@ -1,4 +1,4 @@
-import { verifyRequiredPermissions } from './service.js'
+import { verifyRequiredPermissions } from '../services.js'
 
 export default function requirePermission(permissions){
   return async(req, res, next) => {
