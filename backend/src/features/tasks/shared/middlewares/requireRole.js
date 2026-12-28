@@ -1,4 +1,4 @@
-import { verifyUserRole } from './service.js'
+import { verifyUserRole } from '../services.js'
 
 export default function requireRole(roles){
   return async (req, res, next) => {

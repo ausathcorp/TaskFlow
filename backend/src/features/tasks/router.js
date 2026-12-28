@@ -2,8 +2,12 @@ import express from "express";
 import { authenticate } from '#/features/auth/index.js'
 import taskErrorMiddleware from './taskErrorMiddleware.js'
 import * as create from './create/index.js'
-import requireRole from './create/requireRole.js'
-import requirePermission from './create/requirePermission.js'
+import * as update from './update/index.js'
+import requireRole from './shared/middlewares/requireRole.js'
+import requirePermission from './shared/middlewares/requirePermission.js'
+import verifyEmployee from './shared/middlewares/verifyEmployee.js'
+import verifyTaskExists from './shared/middlewares/verifyTaskExists.js'
+import verifyTaskOwnership from './shared/middlewares/verifyTaskOwnership.js'
 import { Role, TaskPermission as Task } from '#/shared/constants.js'
 
 const tasksRouter = express.Router();
@@ -16,8 +20,20 @@ tasksRouter.post(
   requireRole([Role.ADMIN, Role.MANAGER]),
   requirePermission([Task.ALL, Task.CREATE]),
   create.validator,
-  create.middleware,
+  verifyEmployee(),
   create.controller,
+);
+
+//Update Task endpoint
+tasksRouter.patch(
+  "/:id",
+  requireRole([Role.ADMIN, Role.MANAGER]),
+  requirePermission([Task.ALL, Task.UPDATE]),
+  update.validator,
+  verifyTaskExists(),
+  verifyEmployee(),
+  verifyTaskOwnership({ excludeRoles: [Role.EMPLOYEE] }),
+  update.controller
 )
 
 tasksRouter.use(taskErrorMiddleware);
