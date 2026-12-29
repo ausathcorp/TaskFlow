@@ -19,6 +19,13 @@ const tasksApi = api.injectEndpoints({
         method: 'PATCH',
         body: data
       }),
+    }),
+    updateTaskStatus: builder.mutation({
+      query: ({taskId, status}) => ({
+        url: `/tasks/${taskId}/status`,
+        method: 'PATCH',
+        body: { status }
+      })
     })
   })
 });
@@ -27,5 +34,6 @@ export const {
   useGetTaskStatisticsQuery,
   useCreateTaskMutation,
   useUpdateTaskMutation,
+  useUpdateTaskStatusMutation,
 } = tasksApi;
 export default tasksApi;
