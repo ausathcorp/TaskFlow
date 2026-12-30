@@ -1,7 +1,16 @@
-import { body } from 'express-validator'
+import { body, param } from 'express-validator'
 import { Priority } from '../../constants.js'
 
 const { LOW, MEDIUM, HIGH } = Priority;
+
+export const taskIdValidator = 
+  param('id').
+  exists().
+  withMessage('Task ID is required')
+  .bail().
+  isString().trim().notEmpty().
+  withMessage('Task ID must be a non-empty string').
+  bail();
 
 export default [
   body('title').

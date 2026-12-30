@@ -6,7 +6,7 @@ export const Priority = ({
 
 export const Status = ({
   PENDING: 'Pending',
-  INPROGRESS: 'InProgress',
+  IN_PROGRESS: 'InProgress',
   COMPLETED: 'Completed',
   OVERDUE: 'Overdue'
 });
