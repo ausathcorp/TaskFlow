@@ -9,6 +9,7 @@ import verifyEmployee from './shared/middlewares/verifyEmployee.js'
 import verifyTaskExists from './shared/middlewares/verifyTaskExists.js'
 import verifyTaskOwnership from './shared/middlewares/verifyTaskOwnership.js'
 import { Role, TaskPermission as Task } from '#/shared/constants.js'
+import { taskIdValidator } from './shared/validators/taskDataValidators.js'
 
 const tasksRouter = express.Router();
 
@@ -27,9 +28,10 @@ tasksRouter.post(
 //Update Task endpoint
 tasksRouter.patch(
   "/:id",
+  taskIdValidator,
+  update.validator,
   requireRole([Role.ADMIN, Role.MANAGER]),
   requirePermission([Task.ALL, Task.UPDATE]),
-  update.validator,
   verifyTaskExists(),
   verifyEmployee(),
   verifyTaskOwnership({ excludeRoles: [Role.EMPLOYEE] }),
@@ -39,6 +41,12 @@ tasksRouter.patch(
 //Jpdate Task Status endpoint
 tasksRouter.patch(
   '/:id/status',
+  taskIdValidator,
+  update.statusValidator,
+  requireRole([ Role.ADMIN, Role.EMPLOYEE ]),
+  requirePermission([ Task.ALL, Task.UPDATE ]),
+  verifyTaskExists(),
+  verifyTaskOwnership({ excludeRoles: [ Role.MANAGER ]}),
   update.statusController
 );
 
