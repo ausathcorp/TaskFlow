@@ -34,7 +34,13 @@ tasksRouter.patch(
   verifyEmployee(),
   verifyTaskOwnership({ excludeRoles: [Role.EMPLOYEE] }),
   update.controller
-)
+);
+
+//Jpdate Task Status endpoint
+tasksRouter.patch(
+  '/:id/status',
+  update.statusController
+);
 
 tasksRouter.use(taskErrorMiddleware);
 export default tasksRouter;

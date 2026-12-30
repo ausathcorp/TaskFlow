@@ -21,3 +21,14 @@ export async function updateTask(taskId, payload) {
 
   return task;
 }
+
+export async function updateTaskStatus(taskId, status){
+  const updates = {
+    $set: { status }
+  };
+  const task = await Task.findByIdAndUpdate(taskId, updates, {
+    returnDocument: 'after',
+    lean: true
+  });
+  return task;
+}
